@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'Segoe UI',Arial,sans-serif">
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="500" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#1b1b1b">O-F test: utilizace glukózy a vztah ke kyslíku</text>
+<text x="500" y="60" text-anchor="middle" font-size="14" fill="#555">médium s glukózou a bromthymolovou modří · z každé dvojice je pravá zkumavka převrstvená parafinovým olejem</text>
+
+<defs>
+<g id="tube">
+<path d="M0 0 h54 v150 a27 27 0 0 1 -54 0 Z" fill="none" stroke="#777" stroke-width="2"/>
+</g>
+</defs>
+
+<!-- A: nezaočkováno -->
+<g transform="translate(90,100)">
+  <text x="70" y="0" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">A · nezaočkováno</text>
+  <g transform="translate(0,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#8bc34a" opacity="0.55"/>
+    <use href="#tube"/>
+    <text x="27" y="190" text-anchor="middle" font-size="13" fill="#555">bez oleje</text>
+  </g>
+  <g transform="translate(86,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#8bc34a" opacity="0.55"/>
+    <rect x="4" y="10" width="46" height="14" fill="#ffe082" stroke="#d6a400"/>
+    <use href="#tube"/>
+    <text x="27" y="190" text-anchor="middle" font-size="13" fill="#555">s olejem</text>
+  </g>
+  <text x="70" y="235" text-anchor="middle" font-size="14" fill="#2e7d32">zelená = původní barva</text>
+</g>
+
+<!-- B: E. coli +/+ -->
+<g transform="translate(320,100)">
+  <text x="70" y="0" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">B · Escherichia coli</text>
+  <g transform="translate(0,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#ffeb3b" opacity="0.85"/>
+    <use href="#tube"/>
+  </g>
+  <g transform="translate(86,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#ffeb3b" opacity="0.85"/>
+    <rect x="4" y="10" width="46" height="14" fill="#ffe082" stroke="#d6a400"/>
+    <use href="#tube"/>
+  </g>
+  <text x="70" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#8d6e00">(+/+) fermentace</text>
+  <text x="70" y="235" text-anchor="middle" font-size="14" fill="#555">žloutne v obou</text>
+</g>
+
+<!-- C: Bordetella -/- -->
+<g transform="translate(550,100)">
+  <text x="70" y="0" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">C · Bordetella bronchiseptica</text>
+  <g transform="translate(0,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#42a5f5" opacity="0.7"/>
+    <use href="#tube"/>
+  </g>
+  <g transform="translate(86,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#42a5f5" opacity="0.7"/>
+    <rect x="4" y="10" width="46" height="14" fill="#ffe082" stroke="#d6a400"/>
+    <use href="#tube"/>
+  </g>
+  <text x="70" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#15558c">(−/−) nevyužívá glukózu</text>
+  <text x="70" y="235" text-anchor="middle" font-size="14" fill="#555">asacharolytická, médium modrá</text>
+</g>
+
+<!-- D: Pseudomonas +/- -->
+<g transform="translate(790,100)">
+  <text x="70" y="0" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">D · Pseudomonas aeruginosa</text>
+  <g transform="translate(0,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#ffeb3b" opacity="0.85"/>
+    <use href="#tube"/>
+  </g>
+  <g transform="translate(86,20)">
+    <path d="M4 10 h46 v140 a23 23 0 0 1 -46 0 Z" fill="#8bc34a" opacity="0.55"/>
+    <rect x="4" y="10" width="46" height="14" fill="#ffe082" stroke="#d6a400"/>
+    <use href="#tube"/>
+  </g>
+  <text x="70" y="212" text-anchor="middle" font-size="16" font-weight="700" fill="#8d6e00">(+/−) oxidace</text>
+  <text x="70" y="235" text-anchor="middle" font-size="14" fill="#555">žloutne jen bez oleje</text>
+</g>
+
+<rect x="70" y="370" width="860" height="110" fill="#fbfbfb" stroke="#cccccc"/>
+<text x="90" y="398" font-size="16" font-weight="700" fill="#1b1b1b">Jak se výsledek čte</text>
+<g font-size="14" fill="#2b2b2b">
+<text x="90" y="424">zežloutnutí = okyselení rozkladem glukózy (bromthymolová modř)</text>
+<text x="560" y="424">zmodrání = alkalizace, kultura štěpí proteinový základ</text>
+<text x="90" y="448">(+/+) fermentuje → enterobakterie, Pasteurellaceae</text>
+<text x="560" y="448">(+/−) jen oxiduje → Pseudomonas, Burkholderia</text>
+<text x="90" y="470">(−/−) cukry nevyužívá → Bordetella, Alcaligenes</text>
+<text x="560" y="470">bez změny u náročných druhů = také (−/−)</text>
+</g>
+</svg>

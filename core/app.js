@@ -45,13 +45,13 @@ var DR = { open: false, top: 120, w: 380, h: 420 }; /* formula drawer geometry, 
 var PD = { open: false, top: 560, w: 420, h: 360 }; /* scratchpad drawer, starts below the formulas */
 
 function pg(p) {
-  return st.prog[p.id] || (st.prog[p.id] = { ok: [], rev: [], hint: [], val: [], fb: [], plot: false, zk: "" });
+  return st.prog[p.id] || (st.prog[p.id] = { ok: [], rev: [], hint: [], val: [], fb: [], plot: false, zk: "", zq: [], zqc: false });
 }
 function snapshot() {
   var prog = {};
   Object.keys(st.prog).forEach(function (k) {
     var s = st.prog[k];
-    var any = s.plot || s.zk || s.zkp || [s.ok, s.rev, s.hint, s.val, s.fb].some(function (a) { return a.some(function (x) { return !!x; }); });
+    var any = s.plot || s.zk || s.zkp || s.zqc || (s.zq || []).some(Boolean) || [s.ok, s.rev, s.hint, s.val, s.fb].some(function (a) { return a.some(function (x) { return !!x; }); });
     if (any) prog[k] = s;
   });
   var known = {};
@@ -64,11 +64,12 @@ function save() {
 /* sanitise one saved/imported progress record against the real number of steps */
 function cleanProg(p, src) {
   if (!src || typeof src !== "object") return null;
-  var n = p.m.steps.length, o = { ok: [], rev: [], hint: [], val: [], fb: [], plot: !!src.plot, zk: typeof src.zk === "string" ? src.zk.slice(0, 4000) : "", zkp: src.zkp === true };
+  var n = p.m.steps.length, o = { ok: [], rev: [], hint: [], val: [], fb: [], plot: !!src.plot, zk: typeof src.zk === "string" ? src.zk.slice(0, 4000) : "", zkp: src.zkp === true,
+    zq: Array.isArray(src.zq) ? src.zq.slice(0, n).map(function (x) { return typeof x === "string" ? x.slice(0, 2000) : ""; }) : [], zqc: src.zqc === true };
   function at(a, i) { return Array.isArray(a) ? a[i] : undefined; }
   for (var i = 0; i < n; i++) {
     o.ok[i] = at(src.ok, i) === true; o.rev[i] = at(src.rev, i) === true; o.hint[i] = at(src.hint, i) === true;
-    var v = at(src.val, i); o.val[i] = typeof v === "string" ? v.slice(0, 40) : "";
+    var v = at(src.val, i); o.val[i] = typeof v === "string" ? v.slice(0, 300) : "";
     var f = at(src.fb, i); o.fb[i] = f === "ok" || f === "bad" || f === "warn" ? f : null;
   }
   return o;
@@ -82,6 +83,8 @@ function mergeProg(dst, c, n) {
   dst.plot = !!dst.plot || c.plot;
   if (!dst.zk) dst.zk = c.zk;
   dst.zkp = !!dst.zkp || c.zkp;
+  if (!(dst.zq || []).some(Boolean)) dst.zq = c.zq;
+  dst.zqc = !!dst.zqc || c.zqc;
 }
 function mergeState(src) {
   var changed = 0;
@@ -456,17 +459,22 @@ function practiceHtml(p) {
     h += '<li class="' + cls + '"><span class="node" aria-hidden="true"></span><div class="pbody">';
     h += '<button class="ptitle" type="button" data-pf="' + i + '"' + (locked ? " disabled" : "") + '><span class="step-no">Krok ' + (i + 1) + "/" + m.steps.length + "</span><h3>" + (locked ? "Odemkne se po vyřešení předchozího kroku" : fmt(stp.q)) + "</h3></button>";
     if (!locked) {
-      if (stp.ans != null) {
+      var kd = kindOf(stp);
+      if (kd === "opt") h += choicesHtml(stp, picks(s.val[i]), done, 'data-act="pick" data-i="' + i + '"', s.fb[i] === "bad") +
+        (Array.isArray(stp.ans) && !done ? '<div class="answer"><button class="btn primary" type="button" data-act="check" data-i="' + i + '">Zkontrolovat</button>' + fbHtml(s.fb[i], "opt") + "</div>" : fbHtml(s.fb[i], "opt"));
+      else if (kd === "kw") h += '<div class="answer"><input class="kwin" id="' + idp + '" data-inp="' + i + '" autocomplete="off" spellcheck="false" aria-label="Odpověď" value="' + esc(s.val[i] || "") + '"><button class="btn primary" type="button" data-act="check" data-i="' + i + '">Zkontrolovat</button>' + fbHtml(s.fb[i], "kw") + "</div>";
+      else if (kd === "num") {
         var fb = s.fb[i];
         h += '<div class="answer"><input id="' + idp + '" data-inp="' + i + '" inputmode="decimal" autocomplete="off" aria-label="Výsledek v ' + esc(stp.unit) + '" value="' + esc(s.val[i] || "") + '"><span class="unit">' + esc(stp.unit) + '</span><button class="btn primary" type="button" data-act="check" data-i="' + i + '">Zkontrolovat</button>' +
           (fb === "ok" ? '<span class="fb ok">Sedí</span>' : fb === "bad" ? '<span class="fb bad">Nesedí. Zkontroluj jednotku (' + esc(stp.unit) + ") nebo si vezmi nápovědu.</span>" : fb === "warn" ? '<span class="fb warn">Zadej číslo, třeba 12,5 nebo 12,5k</span>' : "") + "</div>";
       } else {
-        h += '<p class="noans">Tento krok je odvození. Napiš si ho na papír a porovnej s řešením.</p>';
+        h += '<p class="noans">' + (stp.a ? "Odpověz vlastními slovy (nahlas nebo na papír) a porovnej s řešením." : "Tento krok je odvození. Napiš si ho na papír a porovnej s řešením.") + "</p>";
       }
-      h += '<div class="row-actions"><button class="btn" type="button" data-act="hint" data-i="' + i + '">' + (s.hint[i] ? "Skrýt nápovědu" : "Nápověda") + '</button><button class="btn" type="button" data-act="rev" data-i="' + i + '"' + (s.rev[i] ? " disabled" : "") + ">" + (s.rev[i] ? "Řešení odkryto" : "Odkrýt řešení") + "</button>" +
+      h += '<div class="row-actions">' + (stp.hint ? '<button class="btn" type="button" data-act="hint" data-i="' + i + '">' + (s.hint[i] ? "Skrýt nápovědu" : "Nápověda") + "</button>" : "") +
+        (done && kd !== "num" && kd !== "open" && !s.rev[i] ? "" : '<button class="btn" type="button" data-act="rev" data-i="' + i + '"' + (s.rev[i] ? " disabled" : "") + ">" + (s.rev[i] ? "Řešení odkryto" : "Odkrýt řešení") + "</button>") +
         (C ? '<button class="xlink" type="button" data-nai="' + p.link[i] + '">Vysvětlení · krok ' + (p.link[i] + 1) + ": " + p.nai.steps[p.link[i]].t + "</button>" : "") + "</div>";
       if (s.hint[i]) h += '<p class="hint"><b>Nápověda.</b> ' + fmt(stp.hint) + "</p>";
-      if (s.rev[i]) h += '<div class="solution"><div class="tex" data-hl="s' + i + '">\\[' + stp.tex + "\\]</div>" + (stp.why ? '<p class="why">' + fmt(stp.why) + "</p>" : "") + "</div>";
+      if (s.rev[i] || (done && kd !== "num" && kd !== "open")) h += solHtml(stp, i);
     }
     h += "</div></li>";
   });
@@ -786,18 +794,83 @@ function goPage(v) {
 
 /* ---------- answer check ---------- */
 function check(i) {
-  var p = PROBS[st.pi], s = pg(p), stp = p.m.steps[i];
+  var p = PROBS[st.pi], s = pg(p), stp = p.m.steps[i], kd = kindOf(stp);
   var inp = document.querySelector('[data-inp="' + i + '"]');
   var raw = inp ? inp.value : (s.val[i] || "");
   s.val[i] = raw;
-  var vs = ansValues(raw, stp.unit);
-  if (!vs) { s.fb[i] = "warn"; render(inp ? inp.id : null); return; }
-  var good = [stp.ans].concat(stp.alt || []).some(function (a) { return vs.some(function (v) { return Math.abs(v - a) <= (stp.tolAbs != null ? stp.tolAbs : 0.02 * Math.abs(a) + 1e-12); }); });
+  var good;
+  if (kd === "opt") good = picks(raw).length ? optFits(raw, stp) : null;
+  else if (kd === "kw") good = raw.trim() ? kwFits(raw, stp) : null;
+  else {
+    var vs = ansValues(raw, stp.unit);
+    good = vs && [stp.ans].concat(stp.alt || []).some(function (a) { return vs.some(function (v) { return Math.abs(v - a) <= (stp.tolAbs != null ? stp.tolAbs : 0.02 * Math.abs(a) + 1e-12); }); });
+    if (!vs) good = null;
+  }
+  if (good == null) { s.fb[i] = "warn"; render(inp ? inp.id : null); return; }
   if (good) {
     s.ok[i] = true; s.fb[i] = "ok"; st.pf = null;
     var f = frontier(p);
-    render(f < p.m.steps.length && p.m.steps[f].ans != null ? "ans-" + p.id.replace(/\./g, "-") + "-" + f : null);
+    render(f < p.m.steps.length && hasInput(p.m.steps[f]) ? "ans-" + p.id.replace(/\./g, "-") + "-" + f : null);
   } else { s.fb[i] = "bad"; render(inp ? inp.id : null); }
+}
+
+/* ---------- steps that are not a number (subjects that are learnt, not computed) ----------
+   opt: choose from opts, ans = index of the right one, or an array of indexes (choose all that apply)
+   kw: short written answer, right when every entry of kw is in it ("a|b" = either), ignoring case, accents, spaces, dots
+   open: no check (only a: the model answer, HTML); you answer yourself and compare */
+function kindOf(s) { return s.opts ? "opt" : s.kw ? "kw" : s.ans != null ? "num" : "open"; }
+function hasInput(s) { var k = kindOf(s); return k === "num" || k === "kw"; }
+function picks(v) { return String(v || "").split(",").filter(function (x) { return x !== ""; }).map(Number); }
+function optFits(v, s) { return picks(v).sort().join() === [].concat(s.ans).sort().join(); }
+function kwNorm(t) { return norm(t).replace(/[^\p{L}\p{N}]+/gu, ""); }
+function kwFits(raw, s) {
+  var t = kwNorm(raw);
+  return !!t && s.kw.every(function (g) { return String(g).split("|").some(function (a) { return t.indexOf(kwNorm(a)) >= 0; }); });
+}
+function isQuiz(p) { return p.m.steps.some(function (s) { return kindOf(s) === "opt" || kindOf(s) === "kw" || s.a; }); }
+(function () { /* self-check of the matching above */
+  var k = { kw: ["mallei", "vozhriv|malleus"] }, o = { opts: ["a", "b", "c"], ans: [0, 2] };
+  console.assert(kwFits("Burkholderia mallei – vozhřivka", k) && !kwFits("B. mallei", k) && kwFits("B.MALLEI, malleus", k), "kwFits");
+  console.assert(optFits("2,0", o) && !optFits("0", o) && optFits("1", { ans: 1 }), "optFits");
+})();
+function choicesHtml(stp, sel, done, attr, bad) {
+  var right = [].concat(stp.ans), multi = Array.isArray(stp.ans);
+  return '<div class="choices' + (multi ? " multi" : "") + '" role="group" aria-label="' + (multi ? "Vyber všechny správné" : "Vyber jednu možnost") + '">' + stp.opts.map(function (o, k) {
+    var on = sel.indexOf(k) >= 0, ok = right.indexOf(k) >= 0;
+    var cls = "ch" + (on ? " on" : "") + (done && ok ? " right" : "") + (done && on && !ok ? " wrong" : "") + (!done && bad && on && !multi ? " wrong" : "");
+    return '<button type="button" class="' + cls + '" ' + attr + ' data-o="' + k + '" aria-pressed="' + on + '"' + (done ? " disabled" : "") + ">" + fmt(o) + "</button>";
+  }).join("") + "</div>" + (multi && !done ? '<p class="noans">Může být správně víc možností.</p>' : "");
+}
+function fbHtml(fb, kd) {
+  return fb === "ok" ? '<span class="fb ok">Správně</span>' : fb === "bad" ? '<span class="fb bad">' + (kd === "kw" ? "Nesedí. Zkus to napsat jinak nebo si vezmi nápovědu." : "Ne. Zkus to znovu nebo si vezmi nápovědu.") + "</span>" :
+    fb === "warn" ? '<span class="fb warn">' + (kd === "kw" ? "Napiš odpověď" : "Vyber odpověď") + "</span>" : "";
+}
+function solHtml(stp, i) {
+  var kd = kindOf(stp);
+  return '<div class="solution">' +
+    (kd === "opt" ? '<p class="why"><b>Správně:</b> ' + [].concat(stp.ans).map(function (x) { return fmt(stp.opts[x]); }).join(" · ") + "</p>" : "") +
+    (stp.a ? '<div class="ahtml" data-hl="s' + i + '">' + stp.a + "</div>" : "") +
+    (stp.tex ? '<div class="tex" data-hl="s' + i + '">\\[' + stp.tex + "\\]</div>" : "") +
+    (stp.why ? '<p class="why">' + fmt(stp.why) + "</p>" : "") + "</div>";
+}
+/* Zkouška for such problems: every question at once, no hints, checked together. Answers are kept per problem (zq),
+   in a room too they stay your own. Open questions are not counted: the model answer is shown to compare. */
+function quizHtml(p) {
+  var s = pg(p), zq = s.zq || (s.zq = []), done = !!s.zqc, n = 0, good = 0, li = "";
+  p.m.steps.forEach(function (stp, i) {
+    var kd = kindOf(stp), v = zq[i] || "", ok = null;
+    if (done && kd !== "open") { n++; ok = kd === "opt" ? optFits(v, stp) : kd === "kw" ? kwFits(v, stp) : !!v.trim() && zkFits(zkClean(v), stp); if (ok) good++; }
+    li += '<li class="qi' + (ok === true ? " ok" : ok === false ? " bad" : "") + '"><p class="qq">' + fmt(stp.q) + (kd === "num" && stp.unit ? ' <span class="unit">[' + esc(stp.unit) + "]</span>" : "") + "</p>";
+    if (kd === "opt") li += choicesHtml(stp, picks(v), done, 'data-zqo="' + i + '"', false);
+    else if (kd === "open") li += '<textarea class="qta" data-zq="' + i + '" rows="3" spellcheck="false" aria-label="Tvoje odpověď"' + (done ? " readonly" : "") + ">" + esc(v) + "</textarea>";
+    else li += '<input class="kwin" data-zq="' + i + '" autocomplete="off" spellcheck="false" aria-label="Tvoje odpověď" value="' + esc(v) + '"' + (done ? " readonly" : "") + ">";
+    if (done) li += (kd === "num" ? '<div class="solution"><p class="why"><b>Výsledek:</b> ' + String(stp.ans).replace(".", ",") + (stp.unit ? " " + esc(stp.unit) : "") + "</p></div>" : solHtml(stp, i));
+    li += "</li>";
+  });
+  return '<div class="exam quiz"><p class="extask">' + fmt(p.m.task) + "</p>" +
+    (done ? '<div class="zres" role="status"><p class="zsum"><b>Správně ' + good + "/" + n + "</b>" + (n < p.m.steps.length ? "<span>Otevřené otázky se nepočítají, porovnej je s řešením.</span>" : "") + "</p></div>" : "") +
+    '<ol class="qz">' + li + "</ol>" +
+    '<div class="row-actions">' + (done ? '<button class="btn" type="button" data-zqa="again">Zkusit znovu</button>' : '<button class="btn primary" type="button" data-zqa="check">Vyhodnotit</button>') + "</div></div>";
 }
 
 /* ---------- Zkouška: one text box, "R2 = 35 kΩ" per line ----------
@@ -874,6 +947,7 @@ function zkGrade(p, text) {
   console.assert(zkKey("SigmaVos") === "ΣVos" && zkKey("sigma_vos") === "σvos" && zkKey("BEta") === "BΗ" && zkKey("Ipi") === "Ipi" && zkClean("11k4") === "11.4k", "zkKey / zkClean");
 })();
 function examHtml(p) {
+  if (isQuiz(p)) return quizHtml(p);
   var s = pg(p);
   function name(stp) { return fmt(String(stp.sym || "").split("|")[0]); }
   function pill(cls) { return function (x) { return '<span class="zpill ' + cls + '">' + name(x.s) + " = " + esc(x.v) + "</span>"; }; }
@@ -1119,9 +1193,21 @@ document.addEventListener("click", function (ev) {
     } else zs.zks = !zs.zks;
     render(); return;
   }
+  if (d.zqo != null || d.zqa) {
+    var qs = pg(p), zq = qs.zq || (qs.zq = []);
+    if (d.zqa === "check") { qs.zqc = true; if (p.m.steps.every(function (x, j) { var k = kindOf(x); return k === "open" || (k === "opt" ? optFits(zq[j], x) : k === "kw" ? kwFits(zq[j] || "", x) : zkFits(zkClean(zq[j] || ""), x)); })) qs.zkp = true; }
+    else if (d.zqa === "again") { qs.zqc = false; qs.zq = []; }
+    else if (!qs.zqc) { var qi = +d.zqo, o = +d.o, cur = picks(zq[qi]); zq[qi] = Array.isArray(p.m.steps[qi].ans) ? (cur.indexOf(o) >= 0 ? cur.filter(function (x) { return x !== o; }) : cur.concat(o)).join(",") : String(o); }
+    render(); return;
+  }
   if (d.act) {
     var i = +d.i, s = pg(p);
     if (d.act === "check") { check(i); return; }
+    if (d.act === "pick") { /* one answer: picking it is the check; several: pick, then Zkontrolovat */
+      var o2 = +d.o, cur2 = picks(s.val[i]);
+      if (!Array.isArray(p.m.steps[i].ans)) { s.val[i] = String(o2); check(i); return; }
+      s.val[i] = (cur2.indexOf(o2) >= 0 ? cur2.filter(function (x) { return x !== o2; }) : cur2.concat(o2)).join(","); s.fb[i] = null;
+    }
     if (d.act === "hint") s.hint[i] = !s.hint[i];
     if (d.act === "rev") { s.rev[i] = true; st.pf = i; }
     render(); return;
@@ -1147,6 +1233,7 @@ document.addEventListener("input", function (ev) {
   if (tg.id === "zkin") { if (RT) zkLocal(tg); else { pg(PROBS[st.pi]).zk = tg.value; save(); } return; }
   var i = tg.dataset && tg.dataset.inp;
   if (i != null) { var s = pg(PROBS[st.pi]); s.val[+i] = tg.value; s.fb[+i] = null; save(); }
+  if (tg.dataset && tg.dataset.zq != null) { var qs = pg(PROBS[st.pi]); (qs.zq || (qs.zq = []))[+tg.dataset.zq] = tg.value; save(); }
 });
 document.addEventListener("keydown", function (ev) {
   var tg = ev.target, i = tg.dataset && tg.dataset.inp;
@@ -1918,7 +2005,7 @@ new ResizeObserver(function () {
 }).observe(document.documentElement);
 var fN = 0;
 $("#dbody").innerHTML = (window.VZORCE || []).map(function (g) {
-  return "<h3>" + esc(g.g) + "</h3><dl>" + g.f.map(function (x) { var i = fN++; return '<dt data-f="' + i + '">' + esc(x[0]) + '</dt><dd data-f="' + i + '">$' + x[1] + "$</dd>"; }).join("") + "</dl>";
+  return "<h3>" + esc(g.g) + "</h3><dl>" + g.f.map(function (x) { var i = fN++; return '<dt data-f="' + i + '">' + esc(x[0]) + '</dt><dd data-f="' + i + '">' + (g.html ? x[1] : "$" + x[1] + "$") + "</dd>"; }).join("") + "</dl>"; /* html: plain HTML, not TeX */
 }).join("");
 /* open the formula sheet at formula i and flash it (also when someone in the room points at it) */
 /* the shown formula stays highlighted until another one is shown, the same one is right-clicked again,

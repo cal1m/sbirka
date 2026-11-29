@@ -456,3 +456,27 @@ main { padding-bottom: 56px; }
 .tag.blk:hover { border-color: var(--accent); }
 .card.blok.focus { outline: 2px solid var(--accent); }
 .tbl tr.focus > td { background: var(--accent-soft); }
+/* steps that are not a number: choices, short answers, model answers (subjects like vetuni-mi) */
+.choices { display: flex; flex-direction: column; gap: 6px; align-items: stretch; max-width: 60ch; }
+.choices .ch { text-align: left; border: 1px solid var(--rule); background: var(--sheet); color: inherit; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 14.5px; line-height: 1.35; border-radius: var(--radius-sm); }
+.choices .ch:hover:not([disabled]) { border-color: var(--accent); }
+.choices .ch.on { border-color: var(--accent); background: var(--accent-soft); }
+.choices.multi .ch::before { content: "☐ "; color: var(--muted); }
+.choices.multi .ch.on::before { content: "☑ "; color: var(--accent); }
+.choices .ch.right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.choices .ch.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.choices .ch[disabled] { cursor: default; }
+.answer input.kwin, .quiz input.kwin { width: min(32em, 100%); font-family: inherit; }
+.ahtml { font-size: 14.5px; max-width: 72ch; }
+.ahtml > :first-child { margin-top: 0; } .ahtml > :last-child { margin-bottom: 0; }
+.ahtml ul, .ahtml ol { margin: 4px 0; padding-left: 20px; }
+.ahtml table { border-collapse: collapse; font-size: 13.5px; margin: 4px 0; }
+.ahtml td, .ahtml th { border: 1px solid var(--rule); padding: 3px 8px; text-align: left; vertical-align: top; }
+.qz { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 14px; }
+.qz .qi { padding-left: 4px; display: flex; flex-direction: column; gap: 6px; }
+.qz .qi.ok::marker { color: var(--ok); } .qz .qi.bad::marker { color: var(--bad); }
+.qz .qq { margin: 0; font-weight: 600; }
+.qz .qi.ok .qq::after { content: "  ✓"; color: var(--ok); } .qz .qi.bad .qq::after { content: "  ✗"; color: var(--bad); }
+.qta, .quiz input.kwin { box-sizing: border-box; padding: 6px 9px; border: 1px solid var(--rule); background: var(--sheet); color: inherit; font: inherit; font-size: 14.5px; }
+.qta { width: 100%; resize: vertical; }
+.qta:focus, .quiz input.kwin:focus { border-color: var(--accent); outline: none; }
