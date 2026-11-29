@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="'Segoe UI',Arial,sans-serif">
+<rect width="1000" height="480" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1b1b1b">CAMP test v diagnostice mastitid</text>
+<text x="500" y="58" text-anchor="middle" font-size="14" fill="#555">testovaný streptokok se očkuje kolmo na čáru laboratorního kmene S. aureus (betatoxin)</text>
+
+<!-- plate 1: positive, S. agalactiae -->
+<g>
+  <circle cx="250" cy="266" r="160" fill="#b23a48" stroke="#7d2a33" stroke-width="3"/>
+  <text x="250" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1f6f43">pozitivní · S. agalactiae</text>
+  <!-- staph streak with partial hemolysis -->
+  <rect x="110" y="248" width="280" height="36" fill="#d98a90" opacity="0.85"/>
+  <rect x="110" y="259" width="280" height="13" rx="6" fill="#f2f0e4" stroke="#b9ad7a"/>
+  <text x="124" y="240" font-size="12" font-weight="700" fill="#ffe3e3">S. aureus — neúplná hemolýza</text>
+  <!-- strep streak, no hemolysis of its own -->
+  <rect x="243" y="130" width="14" height="110" rx="7" fill="#eef3f0" stroke="#8fae9f"/>
+  <text x="250" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1b1b">testovaný streptokok</text>
+  <!-- arrowhead of complete hemolysis -->
+  <path d="M250 284 L206 322 L250 346 L294 322 Z" fill="#f6e7c8" stroke="#c8b98a"/>
+  <text x="250" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#ffe3e3">úplná hemolýza ve tvaru šípové hlavičky</text>
+  <text x="250" y="446" text-anchor="middle" font-size="13.5" fill="#1f6f43">CAMP faktor + betatoxin → potenciace hemolýzy</text>
+</g>
+
+<!-- plate 2: negative, S. dysgalactiae -->
+<g>
+  <circle cx="740" cy="266" r="160" fill="#b23a48" stroke="#7d2a33" stroke-width="3"/>
+  <text x="740" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#8c2a1f">negativní · S. dysgalactiae</text>
+  <rect x="600" y="248" width="280" height="36" fill="#d98a90" opacity="0.85"/>
+  <rect x="600" y="259" width="280" height="13" rx="6" fill="#f2f0e4" stroke="#b9ad7a"/>
+  <text x="614" y="240" font-size="12" font-weight="700" fill="#ffe3e3">S. aureus — neúplná hemolýza</text>
+  <rect x="733" y="130" width="14" height="110" rx="7" fill="#eef3f0" stroke="#8fae9f"/>
+  <text x="740" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1b1b">testovaný streptokok</text>
+  <text x="740" y="320" text-anchor="middle" font-size="13" fill="#ffe3e3">v místě styku se nic nemění</text>
+  <text x="740" y="446" text-anchor="middle" font-size="13.5" fill="#8c2a1f">S. dysgalactiae (oba poddruhy) nereaguje</text>
+</g>
+
+<rect x="70" y="458" width="860" height="0.1" fill="none"/>
+</svg>

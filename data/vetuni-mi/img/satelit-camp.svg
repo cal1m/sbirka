@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'Segoe UI',Arial,sans-serif">
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1b1b1b">Satelitní růst a CAMP efekt na krevním agaru</text>
+
+<!-- LEFT: satellite growth -->
+<text x="250" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#1b1b1b">Satelitní růst (Haemophilus, A. pleuropneumoniae)</text>
+<circle cx="250" cy="270" r="170" fill="#b23a48" stroke="#7d2a33" stroke-width="3"/>
+<text x="250" y="462" text-anchor="middle" font-size="13" fill="#555">krevní agar (5–10 % ovčí krve)</text>
+
+<!-- hemolysis zone around staph streak -->
+<rect x="225" y="120" width="50" height="300" fill="#f6e7c8" opacity="0.95"/>
+<!-- staph streak -->
+<rect x="243" y="125" width="14" height="290" rx="7" fill="#f2f0e4" stroke="#b9ad7a"/>
+<text x="250" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1b1b">čára S. aureus (betatoxin)</text>
+
+<!-- satellite colonies inside the zone -->
+<g fill="#fffbe8" stroke="#c8b98a">
+<circle cx="232" cy="165" r="4"/><circle cx="268" cy="182" r="4"/><circle cx="234" cy="205" r="3.5"/>
+<circle cx="266" cy="226" r="4"/><circle cx="231" cy="250" r="3.5"/><circle cx="269" cy="268" r="4"/>
+<circle cx="233" cy="292" r="4"/><circle cx="267" cy="312" r="3.5"/><circle cx="232" cy="338" r="4"/>
+<circle cx="268" cy="358" r="3.5"/><circle cx="234" cy="382" r="4"/>
+</g>
+<!-- no growth outside -->
+<text x="128" y="270" text-anchor="middle" font-size="12" fill="#ffe3e3">mimo zónu</text>
+<text x="128" y="288" text-anchor="middle" font-size="12" fill="#ffe3e3">nic neroste</text>
+<line x1="170" y1="270" x2="218" y2="270" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="372" y="214" text-anchor="middle" font-size="12" fill="#ffe3e3">zóna hemolýzy:</text>
+<text x="372" y="232" text-anchor="middle" font-size="12" fill="#ffe3e3">uvolněný NAD (faktor V)</text>
+<line x1="282" y1="240" x2="330" y2="240" stroke="#ffffff" stroke-width="2"/>
+
+<!-- RIGHT: CAMP -->
+<text x="740" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#1b1b1b">CAMP efekt (A. pleuropneumoniae × S. aureus)</text>
+<circle cx="740" cy="270" r="170" fill="#b23a48" stroke="#7d2a33" stroke-width="3"/>
+<text x="740" y="462" text-anchor="middle" font-size="13" fill="#555">dvě kultivační čáry kolmo na sebe</text>
+
+<!-- staph horizontal streak with partial hemolysis -->
+<rect x="590" y="248" width="300" height="44" fill="#d98a90" opacity="0.8"/>
+<rect x="590" y="262" width="300" height="14" rx="7" fill="#f2f0e4" stroke="#b9ad7a"/>
+<text x="608" y="238" font-size="12" font-weight="700" fill="#ffe3e3">S. aureus — neúplná hemolýza</text>
+
+<!-- actinobacillus vertical streak with narrow complete hemolysis -->
+<rect x="716" y="130" width="48" height="280" fill="#c76b74" opacity="0.6"/>
+<rect x="733" y="130" width="14" height="280" rx="7" fill="#eef3f0" stroke="#8fae9f"/>
+<text x="740" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1b1b">A. pleuropneumoniae — úzká úplná hemolýza</text>
+
+<!-- potentiated zone: arrowhead -->
+<path d="M740 292 L690 330 L740 352 L790 330 Z" fill="#f6e7c8" opacity="0.97" stroke="#c8b98a"/>
+<text x="740" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="#5a4a12">potenciace</text>
+<text x="866" y="370" text-anchor="middle" font-size="12" fill="#ffe3e3">projasnění ve tvaru</text>
+<text x="866" y="388" text-anchor="middle" font-size="12" fill="#ffe3e3">šípové hlavičky</text>
+<line x1="800" y1="340" x2="836" y2="360" stroke="#ffffff" stroke-width="2"/>
+
+<rect x="70" y="482" width="860" height="26" fill="#fbfbfb" stroke="#cccccc"/>
+<text x="500" y="500" text-anchor="middle" font-size="13.5" fill="#2b2b2b">Satelitní růst: stafylokok rozpustí erytrocyty a uvolní NAD · CAMP: synergie dvou hemolytických látek od dvou bakterií</text>
+</svg>

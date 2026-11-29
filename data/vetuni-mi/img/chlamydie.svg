@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="'Segoe UI',Arial,sans-serif">
+<rect width="1000" height="540" fill="#ffffff"/>
+<text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1b1b1b">Bifázický replikační cyklus chlamydií</text>
+
+<!-- host cell -->
+<ellipse cx="500" cy="300" rx="400" ry="200" fill="#f4f8ff" stroke="#8fa9d0" stroke-width="2"/>
+<text x="150" y="150" font-size="14" fill="#5a7193">hostitelská epiteliální buňka</text>
+<ellipse cx="500" cy="300" rx="44" ry="34" fill="#dfe7f5" stroke="#8fa9d0"/>
+<text x="500" y="305" text-anchor="middle" font-size="13" fill="#5a7193">jádro</text>
+
+<!-- 1 ET outside -->
+<circle cx="120" cy="300" r="16" fill="#1f6f43"/>
+<text x="120" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6f43">1 · ET</text>
+<text x="120" y="348" text-anchor="middle" font-size="12.5" fill="#2b2b2b">elementární tělísko</text>
+<text x="120" y="366" text-anchor="middle" font-size="12.5" fill="#2b2b2b">0,3 µm · infekční</text>
+<text x="120" y="384" text-anchor="middle" font-size="12.5" fill="#2b2b2b">odolné, metabolicky</text>
+<text x="120" y="402" text-anchor="middle" font-size="12.5" fill="#2b2b2b">zdánlivě inaktivní</text>
+
+<!-- arrow in: endocytosis -->
+<path d="M144 300 H224" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="184" y="288" text-anchor="middle" font-size="12.5" fill="#1b1b1b">endocytóza</text>
+
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0 0 L10 4 L0 8 Z" fill="#1b1b1b"/>
+</marker>
+</defs>
+
+<!-- inclusion with ET -->
+<circle cx="268" cy="300" r="42" fill="#ffffff" stroke="#b58900" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="268" cy="300" r="13" fill="#1f6f43"/>
+<text x="268" y="364" text-anchor="middle" font-size="12.5" fill="#8a6500">inkluze (modifikovaný</text>
+<text x="268" y="382" text-anchor="middle" font-size="12.5" fill="#8a6500">endozom) — nefúzuje</text>
+<text x="268" y="400" text-anchor="middle" font-size="12.5" fill="#8a6500">s lysozomy</text>
+
+<!-- arrow to RT -->
+<path d="M312 300 H374" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="343" y="288" text-anchor="middle" font-size="12.5" fill="#1b1b1b">6–8 h</text>
+
+<!-- RT -->
+<circle cx="420" cy="300" r="44" fill="#ffffff" stroke="#b58900" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="420" cy="300" r="26" fill="#d94f3d" opacity="0.9"/>
+<text x="420" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#8c2a1f">2 · RT</text>
+<text x="420" y="366" text-anchor="middle" font-size="12.5" fill="#2b2b2b">retikulární tělísko</text>
+<text x="420" y="384" text-anchor="middle" font-size="12.5" fill="#2b2b2b">1 µm · neinfekční</text>
+<text x="420" y="402" text-anchor="middle" font-size="12.5" fill="#2b2b2b">metabolicky aktivní,</text>
+<text x="420" y="420" text-anchor="middle" font-size="12.5" fill="#2b2b2b">dělí se</text>
+
+<!-- arrow: multiplication -->
+<path d="M468 300 H540" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="504" y="288" text-anchor="middle" font-size="12.5" fill="#1b1b1b">množení</text>
+
+<!-- inclusion full of RT -->
+<circle cx="610" cy="300" r="60" fill="#ffffff" stroke="#b58900" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g fill="#d94f3d" opacity="0.9">
+<circle cx="592" cy="280" r="14"/><circle cx="628" cy="282" r="14"/><circle cx="586" cy="316" r="14"/>
+<circle cx="622" cy="320" r="14"/><circle cx="610" cy="298" r="13"/>
+</g>
+<text x="610" y="384" text-anchor="middle" font-size="12.5" fill="#2b2b2b">inkluze plná RT</text>
+
+<!-- arrow: reorganisation -->
+<path d="M674 300 H740" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="707" y="288" text-anchor="middle" font-size="12.5" fill="#1b1b1b">asi 24 h</text>
+
+<!-- back to ET -->
+<circle cx="800" cy="300" r="52" fill="#ffffff" stroke="#b58900" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g fill="#1f6f43">
+<circle cx="784" cy="284" r="10"/><circle cx="816" cy="286" r="10"/><circle cx="780" cy="314" r="10"/>
+<circle cx="812" cy="316" r="10"/><circle cx="800" cy="300" r="9"/>
+</g>
+<text x="800" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6f43">3 · zpět na ET</text>
+<text x="800" y="372" text-anchor="middle" font-size="12.5" fill="#2b2b2b">lýza buňky</text>
+<text x="800" y="390" text-anchor="middle" font-size="12.5" fill="#2b2b2b">a uvolnění ET</text>
+
+<!-- aberrant body -->
+<circle cx="610" cy="470" r="26" fill="#9b59b6" opacity="0.5" stroke="#6c3483"/>
+<text x="650" y="462" font-size="13.5" font-weight="700" fill="#6c3483">aberantní tělísko</text>
+<text x="650" y="482" font-size="12.5" fill="#2b2b2b">velké neaktivní stádium = perzistentní infekce;</text>
+<text x="650" y="500" font-size="12.5" fill="#2b2b2b">experimentálně indukují betalaktamy nebo interferon γ</text>
+<path d="M610 360 V440" stroke="#6c3483" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+<defs>
+<marker id="ar2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0 0 L10 4 L0 8 Z" fill="#6c3483"/>
+</marker>
+</defs>
+</svg>

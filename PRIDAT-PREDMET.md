@@ -82,6 +82,29 @@ window.MPC = [{
 - `ans` musí sedět s `tex`. Výsledky přepočítej.
 - **Zkouška** je automatická: student napíše výsledky po řádcích (`I = 1 mA`), aplikace je spáruje podle `sym` a zkontroluje.
 
+#### Kroky, které nejsou výpočet
+
+Předměty, které se učí (ne počítají), mají místo `ans` + `unit` jeden z těchto tvarů. Ukázka je v `data/vetuni-mi/`.
+
+```js
+// výběr z možností: ans = index správné, nebo pole indexů = vyber všechny správné
+{ q: "Do které skupiny patří RVS bujón?",
+  opts: ["Základní půda", "Obohacená půda", "Selektivní pomnožovací"], ans: 2,
+  a: R`<p>Vysvětlení v HTML, ukáže se po odpovědi.</p>`, why: "Jedna věta navíc." },
+
+// krátká psaná odpověď: správně, když text obsahuje každou položku kw ("a|b" = stačí jedna z variant)
+{ q: "Čím se čokoládový agar liší od krevního?", kw: ["zahr|85", "nad|faktorv"],
+  hint: "Napiš, co se s agarem udělá.", a: R`<p>…</p>` },
+
+// otevřená otázka bez kontroly: jen vzorová odpověď k porovnání
+{ q: "Popiš postup diagnostiky.", a: R`<ol><li>…</li></ol>` }
+```
+
+- `kw` se porovnává bez diakritiky, velikosti písmen, mezer a interpunkce: `["mallei"]` sedí i na „B. MALLEI“.
+- U výběru z jedné možnosti je kliknutí rovnou kontrola; u více správných se klikne a pak dá **Zkontrolovat**.
+- Má-li příklad aspoň jeden takový krok, **Zkouška** se vykreslí jako test: všechny otázky najednou, bez nápověd, vyhodnocení jedním tlačítkem (otevřené otázky se nepočítají, ukáže se u nich vzorová odpověď). Příklad jen s číselnými kroky má Zkoušku jako dřív, tedy textové pole.
+- `hint` je nepovinný (bez něj se tlačítko Nápověda nezobrazí), `a` (HTML) a `tex` se v řešení ukážou oba, pokud jsou.
+
 ### `NAI_EX`: vysvětlení pro Pochopit (nepovinné)
 
 Spojí se s příkladem přes `id` = `num` příkladu. Bez něj má příklad jen Procvičit a Zkoušku.
@@ -128,6 +151,7 @@ Seznam `[TeX, štítek, poznámka]`. Štítek: `"T"` = na taháku, `"+"` = dopln
 
 ```js
 window.VZORCE = [{ g: "Skupina", f: [["popis", R`TeX`], ["…", R`…`]] }];
+window.VZORCE = [{ g: "Skupina", html: true, f: [["popis", "hodnota v <b>HTML</b>, ne TeX"]] }];  // pro nematematické předměty
 ```
 
 ### `PATTERNS` a `TAHAK` (nepovinné)
