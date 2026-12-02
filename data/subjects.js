@@ -4,5 +4,6 @@ window.SUBJECTS = [
   { id: "kve", name: "KVE", desc: "Kvantová a laserová elektronika · 29 příkladů" },
   { id: "vetuni-mi", name: "MI", desc: "Veterinární bakteriologie · 46 otázek ke cvičením 2–12" },
   { id: "vaf", name: "VAF", desc: "Vakuová technika · 54 otázek a příkladů" },
-  { id: "bba101", name: "BBA101", desc: "Fyzika 1 (FAST) · 17 příkladů" }
+  { id: "bba101", name: "BBA101", desc: "Fyzika 1 (FAST) · 17 příkladů" },
+  { id: "tpc", name: "TPC", desc: "Krokový vizualizér testu Test_Conti (ETS-300, NCV8177)" }
 ];
