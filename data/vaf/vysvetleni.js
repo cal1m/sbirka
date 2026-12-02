@@ -5,7 +5,7 @@ const R = String.raw;
 window.NAI_EX = [
 
 {
-  id: "2.1",
+  id: "2.4",
   idea: R`Maxwellova funkce je součin paraboly $v^2$ a klesající exponenciály. Je nesymetrická, proto tři „průměrné“ rychlosti vyjdou různě: $v_p\lt\bar v\lt v_{ef}$.`,
   parts: {
     F:    { b: [4, 8, 40, 30], c: "r", t: "f(v)" },
@@ -34,7 +34,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "4.1",
+  id: "3.5",
   idea: R`Vývěva a potrubí jsou v sérii jako dva odpory: efektivní čerpací rychlost je vždy menší než menší z nich. Mezní tlak = proud plynu / efektivní čerpací rychlost.`,
   parts: {
     CH:   { b: [18, 6, 44, 33], c: "s", t: "čerpaný prostor p1" },
@@ -63,7 +63,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "8.1",
+  id: "4.2",
   idea: R`Dva bezkontaktní rotory bez oleje přenášejí plyn od sání k výtlaku; čerpací rychlost je největší kolem 1–10 Pa, kde volná dráha odpovídá šířce mezer a zpětný tok zmizí.`,
   parts: {
     ROT: { b: [12, 25, 26, 55], c: "b", t: "rotory" },
@@ -87,7 +87,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "9.1",
+  id: "4.3",
   idea: R`Molekuly plynu difundují do nadzvukového proudu olejových par, ten je strhne ke stěně a dolů; plyn se stupeň po stupni stlačí a odčerpá ho předvývěva.`,
   parts: {
     IN:   { b: [15, 0, 17, 10], c: "g", t: "vstup" },
@@ -114,60 +114,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "10.1",
-  idea: R`Penningův výboj ve zkříženém E a B poli odprašuje titan; čerstvý titan chemicky váže aktivní plyny. Triodová katoda pošle ionty argonu na plášť, kde zůstanou pohřbené.`,
-  parts: {
-    DIO:  { b: [2, 2, 44, 55], c: "s", t: "diodová vývěva" },
-    SPUT: { b: [50, 10, 7, 40], c: "o", t: "odprašování Ti" },
-    ANO:  { b: [61, 14, 25, 6], c: "b", t: "Ti vrstva" },
-    EL:   { n: [75, 38], c: "p", t: "spirála e⁻" },
-    TRI:  { b: [10, 72, 45, 22], c: "t", t: "katoda s otvory" },
-    WALL: { b: [63, 69, 31, 6], c: "r", t: "plášť (3. elektroda)" },
-    ION:  { a: [[77, 92], [77, 78]], c: "r", t: "Ar⁺" }
-  },
-  steps: [
-    { t: "Diodová vývěva", h: ["DIO", "SPUT", "ANO", "EL"],
-      x: R`<p>Mezi dvěma titanovými katodami je anoda z válcových buněk, napětí 3,5–7 kV, magnetické pole 0,1–0,4 T podél osy buněk. Elektrony krouží po spirálách a ionizují plyn. Ionty dopadají na katodu a odprašují titan, který se usazuje na anodě a váže chemicky aktivní plyny.</p>`,
-      m: R`Proud výboje je úměrný tlaku, vývěva tím zároveň měří tlak.` },
-    { t: "Argonová nestabilita", h: ["SPUT", "ANO"],
-      x: R`<p>Vzácné plyny jsou ve vrstvě vázány slabě. Když se uvolní, vzroste tlak, proud i odprašování a argon se zase pohltí: tlak kolísá.</p>` },
-    { t: "Triodová vývěva", h: ["TRI", "WALL", "ION"],
-      x: R`<p>Katoda má otvory souosé s buňkami anody. Ionty Ar proletí a dopadnou na <b>plášť</b>, který je na potenciálu anody: zpomalí se, neutralizují a vrstvu neodprašují. Argon zůstane překrytý titanem s chemicky vázanými plyny. Čerpání vzácných plynů je asi 20× lepší.</p>` },
-    { t: "Rozsah a použití", h: ["DIO", "WALL"],
-      x: R`<p>10⁻³ až 10⁻⁸ Pa, optimum 10⁻⁵ Pa, předčerpat pod 5·10⁻⁴ Pa. Čisté vakuum bez oleje, bez pohyblivých dílů, libovolná poloha, životnost až 50 000 h. Elektronové mikroskopy, urychlovače, UHV aparatury.</p>`,
-      w: R`Neumí trvale čerpat velký proud plynu.` }
-  ],
-  res: R`Iontová vývěva: 10⁻³–10⁻⁸ Pa, trioda potlačí argonovou nestabilitu.`
-},
-
-{
-  id: "11.2",
-  idea: R`McLeod izotermicky stlačí velký objem plynu do tenké kapiláry, tlak vzroste o řády a změří se jako výška sloupce rtuti.`,
-  parts: {
-    V:    { b: [30, 50, 18, 18], c: "b", t: "kompresní objem V" },
-    C:    { b: [27, 65, 36, 4], c: "o", t: "C: oddělení plynu" },
-    MEAS: { b: [35, 14, 8, 36], c: "r", t: "měřicí kapilára" },
-    REF:  { b: [46, 0, 13, 66], c: "g", t: "srovnávací kapilára" },
-    A:    { n: [37, 17], c: "p", t: "A" },
-    HG:   { b: [26, 76, 31, 23], c: "s", t: "zásobník rtuti" }
-  },
-  steps: [
-    { t: "Oddělení vzorku plynu", h: ["HG", "C", "V"],
-      x: R`<p>Pootevřením ventilu do atmosféry stoupá rtuť ze zásobníku. Jakmile dosáhne místa C, oddělí objem $V$ plynu o měřeném tlaku $p_x$ od vakuového systému.</p>` },
-    { t: "Stlačení do kapiláry", h: ["V", "MEAS", "REF", "A"],
-      x: R`<p>Rtuť stoupá dál a pomalu (izotermicky) stlačí plyn do měřicí kapiláry. Zastaví se, když hladina ve srovnávací kapiláře dosáhne úrovně A (konce měřicí kapiláry). Plyn pak zaujímá sloupec délky $h$ a jeho tlak je $p_x+h\approx h$.</p>`,
-      g: [R`p_xV=p\,hS,\quad p=h`] },
-    { t: "Výpočet tlaku", h: ["MEAS", "A"],
-      x: R`<p>Z Boyle-Mariottova zákona vyjde kvadratická stupnice. Délky v mm dají tlak v mm Hg.</p>`,
-      eq: [R`p_x=\frac{S}{V}h^2`],
-      w: R`Páry při stlačení zkondenzují, McLeod měří správně jen nekondenzující plyny.` }
-  ],
-  res: R`$p_x=\frac{S}{V}h^2$; pro $V$ = 100 cm³, $d$ = 1 mm a $h$ = 10 mm je $p_x$ = 7,9·10⁻⁴ Torr = 0,105 Pa.`,
-  tk: [[R`p_x=\frac{S}{V}h^2`, "T"]]
-},
-
-{
-  id: "11.3",
+  id: "5.2",
   idea: R`Odpor vyhřívaného platinového vlákna závisí na tom, kolik tepla odvede plyn; to se mění s tlakem jen tehdy, když je volná dráha srovnatelná s průměrem vlákna.`,
   parts: {
     L:   { b: [8, 2, 9, 12], c: "r", t: "měrka L" },
@@ -192,7 +139,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "12.1",
+  id: "5.3",
   idea: R`Magnetické pole kolmé k elektrickému stočí elektrony na spirály, výboj se studenou katodou proto hoří i při 10⁻⁵ Pa; proud výboje je mírou tlaku.`,
   parts: {
     MAG: { b: [13, 5, 22, 20], c: "s", t: "magnet N–S" },
@@ -216,7 +163,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "12.2",
+  id: "5.4",
   idea: R`Elektrony ze žhavené katody urychlené na ~100 eV ionizují plyn; iontový proud na záporný kolektor je úměrný tlaku. Dolní mez dělá fotoproud vyvolaný rentgenem z mřížky.`,
   parts: {
     K:   { b: [17, 68, 6, 22], c: "o", t: "žhavená katoda K" },
@@ -240,25 +187,29 @@ window.NAI_EX = [
 },
 
 {
-  id: "14.3",
-  idea: R`Magnety pod terčem udrží elektrony v blízkosti jeho povrchu; vznikne husté plazma, které terč rychle odprašuje při napětí pod 500 V.`,
+  id: "9.1",
+  idea: R`Sonda je malá elektroda v plazmatu, jejímž napětím volíš, které částice k ní doletí. Ionty jsou pomalé, proto je iontový proud malý; elektrony jsou rychlé, proto elektronový proud roste exponenciálně, dokud napětí nedosáhne potenciálu plazmatu.`,
   parts: {
-    TGT: { b: [14, 28, 77, 7], c: "o", t: "terč (katoda)" },
-    MG:  { b: [27, 37, 52, 25], c: "p", t: "permanentní magnety" },
-    PL:  { b: [28, 18, 46, 9], c: "r", t: "husté plazma" },
-    WAT: { b: [33, 45, 35, 52], c: "b", t: "chladicí voda" },
-    COV: { b: [8, 62, 30, 12], c: "s", t: "uzemněný kryt" }
+    A:  { b: [3, 82, 34, 14], c: "b", t: "A: iontový proud" },
+    VF: { n: [38, 82], c: "r", t: "Vf" },
+    B:  { b: [37, 22, 18, 60], c: "o", t: "B: exponenciální růst" },
+    VP: { n: [55, 22], c: "p", t: "Vp" },
+    C:  { b: [55, 10, 35, 15], c: "g", t: "C: elektronové nasycení" }
   },
   steps: [
-    { t: "Zkřížená pole", h: ["MG", "TGT", "PL"],
-      x: R`<p>Permanentní magnety za katodou vytvoří nad terčem oblouky magnetického pole kolmé na elektrické. Elektrony v nich driftují po spirálách, dráha se mnohonásobně prodlouží a plyn se ionizuje velmi účinně. U povrchu terče vznikne husté plazma.</p>` },
-    { t: "Proč lepší vrstvy než napařování", h: ["PL", "TGT"],
-      x: R`<p>Odprášené atomy mají jednotky eV (napařené ~0,1 eV): migrují po povrchu do výhodných poloh, vrstva je hustá a dobře drží i bez ohřevu substrátu. Složení vrstvy odpovídá terči, reaktivně lze nanášet oxidy a nitridy.</p>` },
-    { t: "Chlazení a izolace", h: ["WAT", "COV"],
-      x: R`<p>Většina energie iontů je teplo, terč se chladí protékající vodou (napětí oddělí „vodní odpor“ v izolační hadici). Izoluje se malou vzdáleností od uzemněného krytu (Paschen: výboj nezapálí), ne izolantem, který by se pokovil.</p>`,
-      w: R`Terč eroduje v žlábku nad magnety, využije se jen zčásti.` }
+    { t: "A: nasycený iontový proud", h: ["A"],
+      x: R`<p>Při velkém záporném napětí sonda odpuzuje všechny elektrony a přitahuje ionty. Proud je dán jen počtem iontů, které tepelným pohybem dopadnou na hranici temného prostoru: $I_S=\tfrac14eN_i\bar v_iS$. Větší napětí jen rozšíří temný prostor.</p>`,
+      g: [R`N_i=\frac{4I_S}{e\bar v_iS}`] },
+    { t: "Plovoucí potenciál a oblast B", h: ["VF", "B"],
+      x: R`<p>Se snižováním záporného napětí začnou dopadat nejrychlejší elektrony. V bodě $V_f$ se elektronový a iontový proud vyrovnají, proud je nulový. Za ním elektronový proud roste exponenciálně: $I_e=SI_{e0}e^{eV/kT_e}$, v semilogaritmickém grafu přímka.</p>`,
+      g: [R`\frac{kT_e}{e}=\frac{\Delta V}{\Delta\ln I_e}`],
+      w: R`Izolovaný substrát v plazmatu se nabije právě na $V_f$, ionty na něj dopadají s energií $e(V_p-V_f)$.` },
+    { t: "C: potenciál plazmatu a elektronové nasycení", h: ["VP", "C"],
+      x: R`<p>Ve zlomu je sonda na potenciálu plazmatu $V_p$: elektrony už nic nebrzdí a dopadají všechny, které doletí k hranici temného prostoru. Proud se nasytí: $I_e=\tfrac14eN_e\bar v_eS$. Nasycený elektronový proud je o řády větší než iontový (elektrony jsou lehké a horké).</p>`,
+      g: [R`N_e=\frac{I_e}{eS}\sqrt{\frac{2\pi m}{kT_e}}`],
+      m: R`U válcové sondy není zlom ostrý (temný prostor se rozšiřuje), $V_p$ se hledá z maxima první derivace nebo žhavenou emisní sondou.` }
   ],
-  res: R`Magnetron: velká rychlost, husté a přilnavé vrstvy za nízké teploty, reaktivní depozice; nevýhoda je využití terče a chlazení.`
+  res: R`Z oblasti A koncentrace iontů, ze sklonu ln I v oblasti B teplota elektronů, z oblasti C koncentrace elektronů; $V_f$ při nulovém proudu, $V_p$ ve zlomu.`
 }
 
 ];
