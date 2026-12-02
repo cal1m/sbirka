@@ -1,26 +1,22 @@
-/* VAF (MVAF): Vakuová technika, prof. Boušek, FEKT VUT.
-   Data ze skript Vacuum Technology A/B/C (Boušek 2025), českých skript Vakuová technika (Boušek 2005) s řešenými
-   kontrolními otázkami, ze sylabu ke státnicím, z otázek 2014, z taháku a ze zadání starých zkoušek MVAF-A, MPA-VAF_B a MVAF-D.
-   Kapitoly = témata ke státní zkoušce. */
+/* VAF (MPC-VAF): Vakuová technika, prof. Boušek, FEKT VUT.
+   Kapitoly = okruhy otázek a příkladů VAF_1 až VAF_10 (průběžné hodnocení), na které se zkouší.
+   Řešení ze skript Vacuum Technology A/B/C (Boušek 2025), Vakuová technika (Boušek 2005), přednášek KAUF, magn a ECR,
+   podkladů Child-Langmuir, Cyklotronová rezonance, Detekce nabitých částic a z vlastního protokolu laboratorních úloh 1–3. */
 window.SUBJECT = {
   title: "VAF · sbírka příkladů",
   brand: "VAF · sbírka",
-  sub: "Vakuová technika · 54 otázek a příkladů",
+  sub: "Vakuová technika · okruhy VAF_1–10 · 59 otázek",
   chapters: [
-    ["1", "1 · Zákony ideálního plynu, stavová rovnice"],
+    ["1", "1 · Plyn, stavová rovnice, oblasti vakua"],
     ["2", "2 · Kinetická teorie plynů"],
-    ["3", "3 · Difúze, viskozita, tepelná vodivost"],
-    ["4", "4 · Proud plynu, čerpací rychlost, mezní tlak"],
-    ["5", "5 · Proudění plynu a vodivost potrubí"],
-    ["6", "6 · Povrchové procesy, tlak nasycených par"],
-    ["7", "7 · Teorie činnosti vývěv"],
-    ["8", "8 · Rotační vývěvy"],
-    ["9", "9 · Ejektorové a difúzní vývěvy"],
-    ["10", "10 · Sorpční vývěvy"],
-    ["11", "11 · Vakuoměry pro nízké vakuum"],
-    ["12", "12 · Ionizační vakuoměry"],
-    ["13", "13 · Konstrukce vakuových aparatur"],
-    ["14", "14 · Výboje v plynu, naprašování, napařování"]
+    ["3", "3 · Proud plynu, čerpací rychlost, vodivost"],
+    ["4", "4 · Vývěvy"],
+    ["5", "5 · Vakuoměry"],
+    ["6", "6 · Čerpací schéma s turbomolekulární vývěvou"],
+    ["7", "7 · Proudění, povrchové procesy, viskozita"],
+    ["8", "8 · Plazma, naprašování, suché leptání"],
+    ["9", "9 · Sonda, iontové zdroje, ECR"],
+    ["10", "10 · Hmotnostní spektrometrie, měření S a C"]
   ],
-  files: ["vysvetleni.js", "priklady-1-5.js", "priklady-6-10.js", "priklady-11-14.js", "vazby.js", "vzorce.js", "tahak.js"]
+  files: ["vysvetleni.js", "okruhy-1-3.js", "okruhy-4-6.js", "okruhy-7-10.js", "vazby.js", "vzorce.js", "tahak.js"]
 };

@@ -48,13 +48,30 @@ window.VZORCE = [
     ["mezní tlak", R`p_\infty=\frac{\sum q}{S_{ef}}`],
     ["doba čerpání", R`t=\frac{V}{S}\ln\frac{p_1-p_\infty}{p_2-p_\infty}`]
   ]},
-  { g: "Vakuoměry a ostatní", f: [
+  { g: "Vakuoměry, povrchy, páry", f: [
     ["sloupec kapaliny", R`p=\rho gh`],
     ["McLeod", R`p_x=\frac{S}{V}h^2`],
+    ["triodový vakuoměr", R`I_i=K\,I_e\,p`],
     ["Augustova rovnice", R`\ln p=A-\frac BT`],
-    ["Langmuirova izoterma", R`\frac{M_1}{M_{max}}=\frac{p\beta}{1+p\beta}`],
+    ["Langmuirova izoterma (Henry pro pβ ≪ 1)", R`\frac{M_1}{M_{max}}=\frac{p\beta}{1+p\beta}`]
+  ]},
+  { g: "Plazma, sondy, iontové zdroje", f: [
     ["Richardson-Dushman", R`I_S=J_{AT}AT^2e^{-qU_V/kT}`],
-    ["RF self-bias", R`\frac{U_A}{U_B}=\left(\frac{F_B}{F_A}\right)^n,\ n\le4`]
+    ["iontový proud sondy, koncentrace", R`I_S=\tfrac14eN_i\bar v_iS\ \Rightarrow\ N_i=\frac{4I_S}{e\bar v_iS}`],
+    ["teplota elektronů ze sklonu", R`\frac{kT_e}{e}=\frac{\Delta V}{\Delta\ln I_e}`],
+    ["RF self-bias", R`\frac{U_A}{U_B}=\left(\frac{F_B}{F_A}\right)^n,\ n\le4`],
+    ["Child-Langmuir (jeden otvor)", R`I=\frac{\pi\varepsilon_0}{9}\sqrt{\frac{2q}{m}}\left(\frac{d_s}{l_e}\right)^2V^{3/2}`],
+    ["perveance", R`P=\frac{I}{V^{3/2}}\ \ (\mathrm{Ar^+}:\ 6{,}79\cdot10^{-9}\ \mathrm{A\,V^{-3/2}})`],
+    ["cyklotronová frekvence (ECR)", R`f_c=\frac{eB}{2\pi m_e}\ \ (2{,}45\ \mathrm{GHz}\Rightarrow0{,}0875\ \mathrm T)`],
+    ["ambipolární difúze", R`D_a\approx D_i\left(1+\frac{T_e}{T_i}\right)`]
+  ]},
+  { g: "Hmotnostní spektrometrie a měření", f: [
+    ["rozlišovací schopnost", R`R=\frac{m}{\Delta m}\ \mathrm{(FWHM)}`],
+    ["sektorový spektrometr", R`r=\frac1B\sqrt{\frac{2mU}{q}}`],
+    ["průletový spektrometr", R`t=L\sqrt{\frac{m}{2qU}},\quad m=\frac{2qU t^2}{L^2}`],
+    ["metoda konstantního objemu", R`S=\frac{V}{t_2-t_1}\ln\frac{p_1-p_\infty}{p_2-p_\infty}`],
+    ["metoda konstantního tlaku", R`q=\frac{p_{atm}V}{t},\quad S=\frac{q}{p}`],
+    ["měření vodivosti", R`C=\frac{q}{p_1-p_2},\quad p_m=\frac{p_1+p_2}{2}`]
   ]}
 ];
 })();
